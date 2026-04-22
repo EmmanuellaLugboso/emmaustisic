@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7b7cc" />
+  <meta name="description" content="Cute glute growth and fat-loss planner with daily checklists, workouts, inspo, and lock-screen wallpaper." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <title>Glute Glow Plan</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <img src="assets/hero.png" alt="Cute pink fitness planner" class="hero-image" />
+      <div class="hero-overlay"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">for the out-of-sight, out-of-mind brain</p>
+        <h1>Glute Glow Plan</h1>
+        <p class="hero-text">Cute enough to open. Strict enough to work.</p>
+        <div class="hero-badges">
+          <span>🍑 glute growth</span>
+          <span>🎀 smaller waist</span>
+          <span>🧠 ADHD-friendly</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="tab-page active" data-page="today">
+        <div class="section-card intro-card">
+          <div>
+            <p class="tiny-label">main thing</p>
+            <h2>Shape first. Not just the scale.</h2>
+            <p>We’re chasing the look: tighter waist, fuller glutes, less chaos.</p>
+          </div>
+          <div class="stats-row">
+            <div class="mini-stat">
+              <span class="stat-label">start</span>
+              <strong>65 kg</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="stat-label">aim</span>
+              <strong>60-ish kg</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="stat-label">focus</span>
+              <strong>🍑 + waist</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="card-topline">
+            <p class="tiny-label">today</p>
+            <button class="ghost-button" id="resetDailyBtn">reset</button>
+          </div>
+          <h2>Non-negotiables</h2>
+          <div class="checklist" id="dailyChecklist"></div>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>daily win bar</span>
+              <strong id="dailyProgressText">0 / 5 done</strong>
+            </div>
+            <div class="progress-bar"><div id="dailyProgressFill"></div></div>
+          </div>
+        </div>
+
+        <div class="section-card grid-2">
+          <div>
+            <p class="tiny-label">weekly schedule</p>
+            <h2 id="todayWorkoutTitle">Today is a plan day</h2>
+            <p id="todayWorkoutText">Open the plan tab and do the next obvious thing.</p>
+            <div class="pill-row" id="todayPills"></div>
+          </div>
+          <div class="quote-card">
+            <p>Discipline is just future you sending angry little love notes.</p>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="card-topline">
+            <p class="tiny-label">track it</p>
+            <button class="ghost-button" id="saveCheckInBtn">save</button>
+          </div>
+          <h2>Mini check-in</h2>
+          <div class="form-grid">
+            <label>
+              Weight (kg)
+              <input id="weightInput" type="number" step="0.1" placeholder="65" />
+            </label>
+            <label>
+              Waist (cm)
+              <input id="waistInput" type="number" step="0.1" placeholder="waist" />
+            </label>
+            <label>
+              Hips (cm)
+              <input id="hipsInput" type="number" step="0.1" placeholder="hips" />
+            </label>
+            <label>
+              Mood
+              <input id="moodInput" type="text" maxlength="24" placeholder="tired but hot" />
+            </label>
+          </div>
+          <p class="save-note" id="saveNote">Saved on this device. No spreadsheet demons involved.</p>
+        </div>
+
+        <div class="section-card wallpaper-card">
+          <div>
+            <p class="tiny-label">always see it</p>
+            <h2>Make this your lock screen</h2>
+            <p>Tap the button. Save the image. Set it as wallpaper. Problem solved.</p>
+            <a class="primary-button" href="assets/wallpaper.png" download>save wallpaper</a>
+          </div>
+          <img src="assets/wallpaper.png" alt="Pink fitness wallpaper version" class="wallpaper-preview" />
+        </div>
+      </section>
+
+      <section class="tab-page" data-page="plan">
+        <div class="section-card">
+          <p class="tiny-label">plan start</p>
+          <h2>Your six-week timeline</h2>
+          <div class="date-row">
+            <label>
+              Start date
+              <input id="startDateInput" type="date" />
+            </label>
+            <div class="date-summary">
+              <span>goal date</span>
+              <strong id="goalDateText">—</strong>
+            </div>
+          </div>
+          <div class="timeline-grid" id="timelineGrid"></div>
+        </div>
+
+        <div class="section-card">
+          <p class="tiny-label">weekly rhythm</p>
+          <h2>Do the same boring magic every week</h2>
+          <div class="schedule-grid" id="scheduleGrid"></div>
+        </div>
+
+        <div class="section-card">
+          <p class="tiny-label">reminders</p>
+          <h2>Rules that stop the spiral</h2>
+          <div class="reminder-list">
+            <div class="reminder-item">Don’t skip two days in a row.</div>
+            <div class="reminder-item">Hit protein before chasing snacks.</div>
+            <div class="reminder-item">Walk even when the gym mood is dead.</div>
+            <div class="reminder-item">Take photos week 1, 3, and 6. The mirror lies.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-page" data-page="moves">
+        <div class="section-card">
+          <p class="tiny-label">body inspo</p>
+          <h2>Visual fuel</h2>
+          <img src="assets/inspo_collage.png" alt="Body inspiration collage" class="full-image" />
+          <div class="thumb-row">
+            <img src="assets/inspo_1.png" alt="Body inspiration look 1" />
+            <img src="assets/inspo_2.png" alt="Body inspiration look 2" />
+            <img src="assets/inspo_3.png" alt="Body inspiration look 3" />
+            <img src="assets/inspo_4.png" alt="Body inspiration look 4" />
+          </div>
+        </div>
+
+        <div class="section-card">
+          <p class="tiny-label">main lifts</p>
+          <h2>These grow the bum. Not wishful thinking.</h2>
+          <div class="exercise-grid">
+            <article class="exercise-card">
+              <img src="assets/exercise_hip_thrust.png" alt="Hip thrust exercise" />
+              <div>
+                <h3>Hip thrust</h3>
+                <p>4 x 8–12</p>
+                <ul>
+                  <li>squeeze hard at the top</li>
+                  <li>add weight when reps feel clean</li>
+                  <li>main glute builder. She pays rent.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="exercise-card">
+              <img src="assets/exercise_squat.png" alt="Squat exercise" />
+              <div>
+                <h3>Squat</h3>
+                <p>4 x 8–12</p>
+                <ul>
+                  <li>push through heels</li>
+                  <li>keep chest up</li>
+                  <li>go deep if form stays solid</li>
+                </ul>
+              </div>
+            </article>
+            <article class="exercise-card">
+              <img src="assets/exercise_rdl.png" alt="Romanian deadlift exercise" />
+              <div>
+                <h3>Romanian deadlift</h3>
+                <p>4 x 8–12</p>
+                <ul>
+                  <li>hinge at hips, not low back</li>
+                  <li>slow on the way down</li>
+                  <li>feel the stretch</li>
+                </ul>
+              </div>
+            </article>
+            <article class="exercise-card">
+              <img src="assets/exercise_legpress.png" alt="Leg press exercise" />
+              <div>
+                <h3>Leg press</h3>
+                <p>4 x 10–15</p>
+                <ul>
+                  <li>feet high and a bit wide</li>
+                  <li>don’t bounce the sled</li>
+                  <li>controlled reps only</li>
+                </ul>
+              </div>
+            </article>
+            <article class="exercise-card">
+              <img src="assets/exercise_finishers.png" alt="Glute finisher exercises" />
+              <div>
+                <h3>Finisher</h3>
+                <p>3 x 15–20</p>
+                <ul>
+                  <li>cable kickbacks or hip abductions</li>
+                  <li>high reps, burn city</li>
+                  <li>pretty optional. Main lifts come first.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-page" data-page="food">
+        <div class="section-card food-grid">
+          <div>
+            <p class="tiny-label">cheap protein</p>
+            <h2>Budget-friendly food</h2>
+            <ul class="plain-list">
+              <li>eggs</li>
+              <li>chicken thighs</li>
+              <li>tuna cans</li>
+              <li>Greek yogurt tubs</li>
+              <li>milk</li>
+              <li>rice, oats, potatoes for carbs</li>
+            </ul>
+            <p class="subtle">Protein goal: roughly 80–100g a day. No powder required.</p>
+          </div>
+          <img src="assets/food_panel.png" alt="Food inspiration and simple meals" class="panel-image" />
+        </div>
+
+        <div class="section-card">
+          <p class="tiny-label">sample day</p>
+          <h2>Simple enough to repeat</h2>
+          <div class="meal-grid">
+            <div class="meal-card"><strong>Breakfast</strong><span>2 eggs + toast</span><span>or Greek yogurt + fruit</span></div>
+            <div class="meal-card"><strong>Lunch</strong><span>Chicken + rice + veg</span></div>
+            <div class="meal-card"><strong>Snack</strong><span>Yogurt, fruit, milk, or tuna toastie</span></div>
+            <div class="meal-card"><strong>Dinner</strong><span>Eggs + potatoes</span><span>or tuna + rice + veg</span></div>
+          </div>
+        </div>
+
+        <div class="section-card food-grid">
+          <div>
+            <p class="tiny-label">supplements</p>
+            <h2>What actually helps</h2>
+            <ul class="plain-list">
+              <li><strong>Creatine monohydrate:</strong> cheap, useful, helps strength</li>
+              <li><strong>Protein powder:</strong> only if food is impossible that day</li>
+            </ul>
+            <h3>What not to waste money on</h3>
+            <ul class="plain-list muted-list">
+              <li>fat burners</li>
+              <li>detox teas</li>
+              <li>random “booty gummies” because please be serious</li>
+            </ul>
+          </div>
+          <img src="assets/supp_panel.png" alt="Supplement advice panel" class="panel-image" />
+        </div>
+      </section>
+
+      <section class="tab-page" data-page="mood">
+        <div class="section-card">
+          <p class="tiny-label">motivation board</p>
+          <h2>The cute, slightly threatening version</h2>
+          <img src="assets/poster.png" alt="Full pink motivation poster" class="poster-image" />
+        </div>
+
+        <div class="section-card quote-stack">
+          <div class="sticky-note">You are not lazy. You just need the plan in your face.</div>
+          <div class="sticky-note">Progress photos > scale drama.</div>
+          <div class="sticky-note">You do not need to be perfect. You need to keep showing up.</div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-target="today">today</button>
+      <button class="nav-btn" data-target="plan">plan</button>
+      <button class="nav-btn" data-target="moves">moves</button>
+      <button class="nav-btn" data-target="food">food</button>
+      <button class="nav-btn" data-target="mood">mood</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

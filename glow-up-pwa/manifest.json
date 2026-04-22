@@ -1,0 +1,16 @@
+{
+  "name": "Glute Glow Plan",
+  "short_name": "Glute Glow",
+  "description": "Cute glute growth and fat-loss planner with workouts, food, and daily check-ins.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff6fa",
+  "theme_color": "#f7b7cc",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
